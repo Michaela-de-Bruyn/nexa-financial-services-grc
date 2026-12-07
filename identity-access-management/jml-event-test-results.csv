@@ -1,0 +1,9 @@
+test_id,event_id,worker_id,event_type,systems_tested,result,exception_summary,evidence_references
+TST-001,JML-001,W-1001,JOINER,4,PASS,All four access actions were approved and implemented after the effective start time; verification recorded,REQ-001|REQ-002|REQ-003|REQ-004
+TST-002,JML-002,W-1002,JOINER,4,FAIL,"BigQuery access was provisioned at 08:55 before the 09:00 start time; required system-owner approval is absent and implementation was not verified",REQ-007|APR-013|LOG-007
+TST-003,JML-003,W-1003,MOVER,3,PASS,Role changes were approved and implemented on or after the effective role-change time; verification recorded,REQ-009|REQ-010|REQ-011
+TST-004,JML-004,W-1004,MOVER,3,PASS,SQL and Power BI changes and BigQuery revocation were approved and implemented on the effective date; verification recorded,REQ-012|REQ-013|REQ-014
+TST-005,JML-005,W-1005,LEAVER,4,FAIL,"Identity Provider and SQL Server actions occurred after the 17:00 effective time; no BigQuery revocation log exists and the 30 November snapshot shows the BigQuery account still active",REQ-015|REQ-016|REQ-017|REQ-018|SNAP-018
+TST-006,JML-006,W-1006,LEAVER,4,REVIEW,"All four accounts were disabled 5 to 10 minutes before the 17:00 effective time; the current test threshold does not define whether early disablement is authorised",REQ-019|REQ-020|REQ-021|REQ-022
+TST-007,JML-007,W-1007,LEAVER,4,FAIL,"Power BI revocation occurred 70 minutes after the 09:10 urgent notification, exceeding the assumed 60-minute target; other three actions met the target",REQ-023|REQ-024|REQ-025|REQ-026
+TST-008,UNMATCHED,W-1999,ACCOUNT_RECONCILIATION,1,UNABLE_TO_CONFIRM,"An active SQL Server account does not match the seven-event workforce population; confirm whether this is an in-scope worker, contractor, service identity, or stale account",SNAP-028
