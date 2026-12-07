@@ -2,18 +2,30 @@
 
 This folder contains the first practical control project in the Nexa Financial Services GRC portfolio. Nexa and all evidence are fictional; the records use synthetic identifiers and data.
 
-## Project sequence
+## Project deliverables
 
+### Control design
 1. [Control objective and scope](jml-control-objective-and-scope.md)
 2. [RACI and operating workflow](jml-raci-and-workflow.md)
 3. [Control attributes and test plan](jml-control-attributes-and-test-plan.md)
 4. [Proposed role-to-entitlement matrix](role-entitlement-matrix.md) and [CSV matrix](role-entitlement-matrix.csv)
-5. [Synthetic evidence](synthetic-data/README.md)
-6. [Initial test results and findings](jml-initial-test-results.md)
-7. [Event-by-event test results](jml-event-test-results.csv)
-8. [Role-access comparison](role-access-review.csv)
-9. [Exception log](exception-log.csv), [remediation tracker](remediation-tracker.csv), and [exception management guide](exception-management-guide.md)
-10. [Automated test script](tests/README.md)
+
+### Evidence and testing
+5. [Synthetic evidence inventory](synthetic-data/README.md)
+6. [Event-by-event manual test results](jml-event-test-results.csv)
+7. [Role-access comparison](role-access-review.csv)
+8. [Python test instructions](tests/README.md) and [test script](tests/run_jml_checks.py)
+9. [Automated execution report](jml-automated-test-execution.md)
+10. [Raw automated findings CSV](jml-automated-findings.csv)
+
+### Assurance and management reporting
+11. [Initial detailed test workpaper](jml-initial-test-results.md)
+12. [Formal findings register](jml-formal-findings-register.csv)
+13. [Automated-output crosswalk](jml-finding-crosswalk.csv)
+14. [Exception log](exception-log.csv) and [exception management guide](exception-management-guide.md)
+15. [Remediation tracker](remediation-tracker.csv)
+16. [Remediation-to-finding crosswalk](jml-remediation-crosswalk.csv)
+17. [Management assurance report](management-assurance-report.md)
 
 ## Current simulated outcome
 
@@ -35,6 +47,10 @@ These are simulated test results, not findings about a real organisation.
 - A role-to-entitlement matrix must be validated by system and data owners before it becomes an approved baseline.
 - Automated `REVIEW` outputs need human assessment; the script does not make final risk decisions.
 
-## Next development stage
+## Project status and close-out
 
-Run the Python test script and review its generated findings. Then document the matching logic and limitations, and refine the test results based on the output.
+The initial JML control design, synthetic evidence set, manual test results, local Python execution, automated findings, formal finding consolidation, remediation tracker, and management assurance report are complete.
+
+The assessment remains a simulated portfolio exercise. Management actions are still open in the scenario; no remediation or retest is claimed as completed. The role matrix requires owner validation, the W-1999 account needs identity classification, and the early-disablement and urgent notification standards need explicit policy decisions.
+
+**Portfolio phase:** Project 1 built and initially assessed. The next workstream is the third-party risk decision.
