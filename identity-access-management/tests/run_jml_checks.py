@@ -13,7 +13,6 @@ import csv
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 IAM_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = IAM_DIR / "synthetic-data"
@@ -57,7 +56,6 @@ def run_checks(data_dir: Path) -> list[dict[str, str]]:
     snapshot = read_csv(data_dir / "system-account-snapshot.csv")
     role_matrix = read_csv(IAM_DIR / "role-entitlement-matrix.csv")
 
-    events_by_id = {row["event_id"]: row for row in workforce}
     events_by_id = {row["event_id"]: row for row in workforce}
     event_workers = {row["worker_id"] for row in workforce}
     leaver_workers = {
