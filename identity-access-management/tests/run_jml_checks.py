@@ -58,6 +58,7 @@ def run_checks(data_dir: Path) -> list[dict[str, str]]:
     role_matrix = read_csv(IAM_DIR / "role-entitlement-matrix.csv")
 
     events_by_id = {row["event_id"]: row for row in workforce}
+    events_by_id = {row["event_id"]: row for row in workforce}
     event_workers = {row["worker_id"] for row in workforce}
     leaver_workers = {
         row["worker_id"] for row in workforce
@@ -133,10 +134,19 @@ def run_checks(data_dir: Path) -> list[dict[str, str]]:
                     log["audit_reference"],
                 )
 
-        if action == "PROVISION":
+        event_record = events_by_id.get(event_id)
+        event_type = event_record["event_type"].upper() if event_record else "UNKNOWN"
+
+        # Joiners and movers require both manager and system-owner approval.
+        # Leaver revocations are triggered by the authorised HR event instead.
+        approval_required = action in ("PROVISION", "CHANGE") or (
+            action == "REVOKE" and event_type == "MOVER"
+        )
+        if approval_required:
+            request_approvals = approvals_by_request.get(request_id, [])
             decisions = {
                 row["approver_role"].upper()
-                for row in approvals_by_request.get(request_id, [])
+                for row in request_approvals
                 if row["decision"].upper() == "APPROVED"
             }
             for required_role in ("LINE_MANAGER", "SYSTEM_OWNER"):
@@ -145,30 +155,72 @@ def run_checks(data_dir: Path) -> list[dict[str, str]]:
                         "MISSING_REQUIRED_APPROVAL", event_id, worker_id, system,
                         request_id, "EXCEPTION",
                         f"Required {required_role.replace('_', ' ').lower()} approval is not evidenced.",
-                        f"{required_role} approval before provisioning.",
+                        f"{required_role} approval before the access change.",
                         f"Recorded approvals: {', '.join(sorted(decisions)) or 'None'}",
                         request_id,
                     )
 
-            if request_logs:
-                effective = parse_datetime(
-                    request["requested_effective_datetime"],
-                    field_name="requested_effective_datetime",
+            for log in request_logs:
+                implemented = parse_datetime(
+                    log["implemented_datetime"],
+                    field_name="implemented_datetime",
                 )
-                for log in request_logs:
-                    implemented = parse_datetime(
-                        log["implemented_datetime"],
-                        field_name="implemented_datetime",
+                approved_times = [
+                    parse_datetime(row["approval_datetime"], field_name="approval_datetime")
+                    for row in request_approvals
+                    if row["decision"].upper() == "APPROVED"
+                    and row["approver_role"].upper() in ("LINE_MANAGER", "SYSTEM_OWNER")
+                ]
+                if len(approved_times) < 2 or any(ts > implemented for ts in approved_times):
+                    add(
+                        "APPROVAL_NOT_COMPLETE_BEFORE_IMPLEMENTATION",
+                        event_id, worker_id, system, request_id, "EXCEPTION",
+                        "The required approvals were not all evidenced before implementation.",
+                        "Both required approvals dated at or before implementation.",
+                        f"Approved roles: {', '.join(sorted(decisions)) or 'None'}",
+                        log["audit_reference"],
                     )
-                    if implemented < effective:
-                        add(
-                            "PROVISIONED_BEFORE_EFFECTIVE_DATE",
-                            event_id, worker_id, system, request_id, "EXCEPTION",
-                            "Access was implemented before the requested effective date/time.",
-                            effective.isoformat(),
-                            implemented.isoformat(),
-                            log["audit_reference"],
-                        )
+
+        if request_logs:
+            effective = parse_datetime(
+                request["requested_effective_datetime"],
+                field_name="requested_effective_datetime",
+            )
+            for log in request_logs:
+                implemented = parse_datetime(
+                    log["implemented_datetime"],
+                    field_name="implemented_datetime",
+                )
+                if action in ("PROVISION", "CHANGE") and implemented < effective:
+                    add(
+                        "PROVISIONED_BEFORE_EFFECTIVE_DATE",
+                        event_id, worker_id, system, request_id, "EXCEPTION",
+                        "Access was implemented before the requested effective date/time.",
+                        effective.isoformat(),
+                        implemented.isoformat(),
+                        log["audit_reference"],
+                    )
+
+                requested_entitlement = request["requested_entitlement"].strip()
+                resulting_entitlement = log["resulting_entitlement"].strip()
+                if action in ("PROVISION", "CHANGE") and resulting_entitlement != requested_entitlement:
+                    add(
+                        "IMPLEMENTED_ENTITLEMENT_MISMATCH", event_id, worker_id, system,
+                        request_id, "EXCEPTION",
+                        "The resulting entitlement does not match the approved request.",
+                        requested_entitlement or "No entitlement requested",
+                        resulting_entitlement or "No resulting entitlement recorded",
+                        log["audit_reference"],
+                    )
+                if action in ("REVOKE", "DISABLE") and resulting_entitlement:
+                    add(
+                        "REVOCATION_NOT_COMPLETE", event_id, worker_id, system,
+                        request_id, "EXCEPTION",
+                        "The implementation record shows an entitlement remains after a revocation or disablement action.",
+                        "No resulting entitlement.",
+                        resulting_entitlement,
+                        log["audit_reference"],
+                    )
 
     # Check timing of standard and urgent leaver actions against the
     # explicitly documented case-study assumptions.
