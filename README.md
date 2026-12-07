@@ -35,6 +35,9 @@ Each practical project follows **Build, Explain, Defend**:
 
 ## Workstreams
 
+[Start with the Identity and Access Management: JML control project](identity-access-management/README.md)
+
+
 ### 1. Identity lifecycle management: Joiners, Movers and Leavers
 
 **First practical control project.**
