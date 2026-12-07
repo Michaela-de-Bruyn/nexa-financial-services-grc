@@ -1,5 +1,7 @@
 # JML Initial Test Results and Exception Assessment
 
+> **Workpaper status:** This file preserves the detailed event-level test analysis. The consolidated management report is the final management view for grouped findings, observations, provisional risk rationale and management actions. See the [Management Assurance Report](management-assurance-report.md), [Formal Findings Register](jml-formal-findings-register.csv) and [Automated-output Crosswalk](jml-finding-crosswalk.csv).
+
 **Workstream:** Identity and Access Management  
 **Control:** Joiner-Mover-Leaver (JML) access management  
 **Case study:** Nexa Financial Services (fictional)  
@@ -207,4 +209,4 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 - The case-study timing thresholds are assumptions, not legal requirements or universal industry standards.
 - No authoritative role-access matrix, complete application inventory, or real control-owner review evidence has been provided.
 
-The next practical step is to reproduce the workforce-to-account comparison using SQL or Python, document the matching logic, and demonstrate how exceptions can be identified consistently.
+The event-level analysis is retained as supporting working paper. The final grouped findings and management conclusions are recorded in the [Management Assurance Report](management-assurance-report.md).
