@@ -35,9 +35,6 @@ Each practical project follows **Build, Explain, Defend**:
 
 ## Workstreams
 
-- [Identity and Access Management: JML control project](identity-access-management/README.md)
-
-
 [Start with the Identity and Access Management: JML control project](identity-access-management/README.md)
 
 
