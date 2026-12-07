@@ -1,0 +1,21 @@
+role,system,baseline_entitlement,access_level,business_justification,approval_required,notes
+Data Analyst,Identity Provider,Active_Employee,Standard Identity,Corporate identity and sign-in,LINE_MANAGER+IDENTITY_OWNER,Standard employee access
+Data Analyst,SQL Server,Data_Analyst_Read,Read,Query approved analytical data,LINE_MANAGER+SQL_OWNER,No write or administrative access in baseline
+Data Analyst,BigQuery,Analyst_Viewer,Read,Query approved analytics datasets,LINE_MANAGER+BIGQUERY_OWNER,Dataset scope must still be restricted
+Data Analyst,Power BI,Analyst_Contributor,Contributor,Create and maintain assigned analytical reports,LINE_MANAGER+POWER_BI_OWNER,Workspace scope must be restricted
+BI Analyst,Identity Provider,Active_Employee,Standard Identity,Corporate identity and sign-in,LINE_MANAGER+IDENTITY_OWNER,Standard employee access
+BI Analyst,SQL Server,BI_Analyst_Read,Read,Query approved BI source data,LINE_MANAGER+SQL_OWNER,No write or administrative access in baseline
+BI Analyst,BigQuery,BI_Analyst_Viewer,Read,Query approved BI datasets,LINE_MANAGER+BIGQUERY_OWNER,Dataset scope must still be restricted
+BI Analyst,Power BI,BI_Analyst_Contributor,Contributor,Create and maintain assigned BI reports,LINE_MANAGER+POWER_BI_OWNER,Workspace scope must be restricted
+Senior Data Analyst,Identity Provider,Active_Employee,Standard Identity,Corporate identity and sign-in,LINE_MANAGER+IDENTITY_OWNER,Standard employee access
+Senior Data Analyst,SQL Server,Senior_Data_Analyst_Read,Read,Perform senior analytical work on approved data,LINE_MANAGER+SQL_OWNER,No write or administrative access in baseline
+Senior Data Analyst,BigQuery,Data_Analyst_Developer,Developer,Develop approved analytical transformations,LINE_MANAGER+BIGQUERY_OWNER,Elevated compared with viewer; justify datasets and actions
+Senior Data Analyst,Power BI,Senior_Analyst_Contributor,Contributor,Maintain and improve analytical reports,LINE_MANAGER+POWER_BI_OWNER,Workspace scope must still be restricted
+Finance Reporting Analyst,Identity Provider,Active_Employee,Standard Identity,Corporate identity and sign-in,LINE_MANAGER+IDENTITY_OWNER,Standard employee access
+Finance Reporting Analyst,SQL Server,Finance_Reporting_Read,Read,Read approved finance reporting data,LINE_MANAGER+SQL_OWNER,Data scope must be restricted to approved finance views
+Finance Reporting Analyst,BigQuery,NONE,None,Not required for baseline finance reporting role,NOT_REQUIRED,Any exception requires documented business need and system-owner approval
+Finance Reporting Analyst,Power BI,Finance_Reporting_Viewer,Viewer,View approved finance reports,LINE_MANAGER+POWER_BI_OWNER,No report publishing or workspace administration
+Data Engineer,Identity Provider,Active_Employee,Standard Identity,Corporate identity and sign-in,LINE_MANAGER+IDENTITY_OWNER,Standard employee access
+Data Engineer,SQL Server,DataEngineer_ReadWrite,ReadWrite,Maintain approved operational data pipelines,LINE_MANAGER+SQL_OWNER,Write permissions are role-specific and require justification
+Data Engineer,BigQuery,Data_Engineer_Editor,Editor,Develop and maintain approved data pipelines and datasets,LINE_MANAGER+BIGQUERY_OWNER,Elevated data permissions; scope and purpose must be documented
+Data Engineer,Power BI,Data_Engineering_Viewer,Viewer,View reports needed to support data pipelines,LINE_MANAGER+POWER_BI_OWNER,No report publishing or workspace administration
