@@ -10,7 +10,7 @@
 
 The synthetic evidence set contains seven workforce events: two joiners, two movers, and three leavers. The associated request, approval, implementation, and account-state records were compared against the proposed JML control attributes and case-study timing assumptions.
 
-**Overall simulated result: the control did not operate effectively across all tested scenarios.** The test identified an access provisioning exception, a former employee account that remained active, and an urgent revocation that exceeded the proposed time target. One additional account could not be matched to the supplied workforce population.
+**Overall simulated result: the control did not operate effectively across all tested scenarios.** The test identified access provisioned without complete approval and before a worker's start time, a former employee account that remained active, and an urgent revocation that exceeded the proposed time target. One additional account could not be matched to the supplied workforce population.
 
 This conclusion applies only to the deliberately constructed synthetic dataset. It is not an audit opinion or a conclusion about any real organisation.
 
@@ -23,6 +23,8 @@ This conclusion applies only to the deliberately constructed synthetic dataset. 
 | Approval records | Evidence of manager and system-owner decisions. |
 | Implementation logs | Evidence of technical action, timestamps, and post-action verification. |
 | System account snapshot | Account status and entitlement at 30 November 2026, including recorded last-login timestamps. |
+| Proposed role-entitlement matrix | Initial role baseline used to compare observed entitlements with job roles. |
+| Role-access comparison | Event and account-level comparison of expected baseline and observed access. |
 
 The files are linked using event IDs, request IDs, and worker IDs. Timestamps use SAST (UTC+02:00).
 
@@ -32,31 +34,31 @@ The files are linked using event IDs, request IDs, and worker IDs. Timestamps us
 
 **Result: Pass**
 
-The four requested access actions (Identity Provider, SQL Server, BigQuery, and Power BI) have manager and system-owner approvals. Implementation occurred after the 3 November 2026 start time, and verification is recorded for each action.
+The four requested access actions (Identity Provider, SQL Server, BigQuery, and Power BI) have manager and system-owner approvals. Implementation occurred after the 3 November 2026 start time, and verification is recorded for each action. The observed entitlements match the proposed Data Analyst baseline.
 
 ### JML-002: Joiner
 
 **Result: Fail**
 
-BigQuery access was implemented at 08:55 on 10 November 2026, five minutes before the recorded 09:00 start time. The request has a line-manager approval, but the required BigQuery system-owner approval is absent. The request remains marked pending approval, and the implementation log has no verification record.
+BigQuery access was implemented at 08:55 on 10 November 2026, five minutes before the 09:00 start time. The request has a line-manager approval, but the required BigQuery system-owner approval is absent. The request remains marked pending approval, and the implementation log has no verification record.
 
-This is an exception against the proposed authorisation, start-date, and verification requirements. The evidence does not establish whether the employee used the access before their start time.
+The entitlement itself matches the proposed BI Analyst baseline. However, role fit does not cure an authorisation or timing failure. The evidence does not establish whether the employee used the access before their start time.
 
 ### JML-003: Mover
 
-**Result: Pass on the available evidence**
+**Result: Pass against the proposed role baseline, subject to matrix validation**
 
-SQL Server, BigQuery, and Power BI role changes were approved before the 5 November effective date and implemented on or after that date. The logs show the previous and resulting entitlements, and verification is recorded.
+SQL Server, BigQuery, and Power BI role changes were approved before the 5 November effective date and implemented on or after that date. The observed entitlements match the proposed Senior Data Analyst baseline, and verification is recorded.
 
-The role-access matrix has not yet been created. Therefore, this result confirms traceability to the approved changes, not that every resulting entitlement is appropriate for the role.
+The matrix remains a proposed portfolio baseline, not an approved organisational standard. The elevated BigQuery developer entitlement also requires validation of dataset scope and permitted actions.
 
 ### JML-004: Mover
 
-**Result: Pass on the available evidence**
+**Result: Pass against the proposed role baseline, subject to matrix validation**
 
-SQL Server and Power BI entitlements were changed, and BigQuery access was revoked on 12 November 2026. The manager and relevant system-owner approvals are recorded, and the implementation logs show verification.
+SQL Server and Power BI entitlements were changed, and BigQuery access was revoked on 12 November 2026. The resulting entitlements match the proposed Finance Reporting Analyst baseline, including no BigQuery account in the 30 November snapshot. The manager and relevant system-owner approvals are recorded, and implementation logs show verification.
 
-As with JML-003, role appropriateness still requires a formally defined access matrix.
+The matrix remains a proposed portfolio baseline, not an approved organisational standard. Finance data scope and Power BI workspace boundaries still require definition.
 
 ### JML-005: Leaver
 
@@ -80,7 +82,7 @@ The failure to produce a BigQuery revocation record, combined with the active ac
 
 All four in-scope accounts were disabled between 16:50 and 16:55 on 18 November 2026. The recorded effective termination time was 17:00.
 
-The current standard-leaver criterion says access must be removed no later than the end of the final working day. It does not explicitly state whether access may be removed before the effective termination time. The process design says actions should align with the effective date/time, so this requires clarification.
+The current standard-leaver criterion says access must be removed no later than the end of the person's final working day. It does not explicitly state whether access may be removed before the effective termination time. The process design says actions should align with the effective date/time, so this requires clarification.
 
 Do not silently treat early disablement as either acceptable or a failure. The case study should define whether early removal requires documented approval and how handover arrangements are handled.
 
@@ -105,13 +107,13 @@ The 30 November 2026 account snapshot was compared with the supplied workforce-e
 
 | Worker | Workforce status based on supplied events | Snapshot observation | Assessment |
 |---|---|---|---|
-| W-1001 | Active in case study | Four active accounts | No apparent mismatch in this snapshot. |
-| W-1002 | Active in case study | Four active accounts | No apparent mismatch in this snapshot; BigQuery approval exception remains. |
-| W-1003 | Active in case study | Four active accounts | No apparent mismatch in this snapshot. |
-| W-1004 | Active in case study | Three active accounts; no BigQuery account row | Consistent with the recorded BigQuery revocation, subject to source-export completeness. |
+| W-1001 | Active in case study | Four active accounts | Matches proposed role baseline. |
+| W-1002 | Active in case study | Four active accounts | Role fit matches, but BigQuery authorisation and timing exception remains. |
+| W-1003 | Active in case study | Four active accounts | Matches proposed role baseline. |
+| W-1004 | Active in case study | Three active accounts; no BigQuery account row | Consistent with the recorded BigQuery revocation and proposed role baseline. |
 | W-1005 | Leaver effective 14 November | BigQuery account remains active | Confirmed residual-access exception in the supplied snapshot. |
-| W-1006 | Leaver effective 18 November | Four accounts disabled | No active account shown in the supplied snapshot. |
-| W-1007 | Leaver effective 20 November | Four accounts disabled | No active account shown in the supplied snapshot. |
+| W-1006 | Leaver effective 18 November | Four accounts disabled | No active account shown; early-disablement timing needs clarification. |
+| W-1007 | Leaver effective 20 November | Four accounts disabled | No active account shown; Power BI revocation was late against urgent target. |
 | W-1999 | No matching workforce event supplied | Active SQL Server account | Unmatched identity; nature and ownership require investigation. |
 
 The W-1999 account must not automatically be labelled an orphaned employee account. It could be a contractor or a non-human identity, or it could be stale. The owner, business purpose, identity type, sponsor, and authorisation must be established before classifying it.
@@ -124,13 +126,13 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 |---|---|---|
 | JML-01 Event completeness | Unable to confirm | The supplied event file is the test population, but no source extraction or HR-to-event completeness evidence is available. |
 | JML-02 Authorisation | Fail | JML-002 BigQuery access was provisioned without the required system-owner approval. |
-| JML-03 Appropriate access | Unable to confirm | A role-to-entitlement matrix and data-owner-defined access standards are not yet available. |
+| JML-03 Appropriate access | Partially assessed / unable to confirm overall | Observed entitlements for W-1001 to W-1004 match the proposed baseline. The matrix is not approved, detailed dataset/workspace scope is undefined, and W-1999 remains unidentified. |
 | JML-04 Timely action | Fail | JML-002 was provisioned before its start time; JML-005 actions were late; JML-007 Power BI exceeded the urgent target. |
 | JML-05 Complete system coverage | Unable to confirm | The scenario includes four assumed systems, but no authoritative application inventory proves this is the complete scope. |
 | JML-06 Verification | Fail | JML-002 BigQuery implementation is marked not verified. |
 | JML-07 Evidence and traceability | Fail | The JML-005 BigQuery revocation request has no implementation log, and the account remains active in the snapshot. |
-| JML-08 Exception handling | Unable to confirm | No formal exception log, escalation record, remediation owner, or closure evidence was supplied. |
-| JML-09 Reconciliation | Unable to confirm | The analyst's comparison found residual and unmatched accounts, but no evidence shows the monthly reconciliation was performed by the control owner. |
+| JML-08 Exception handling | Unable to confirm | No evidence of an operating formal exception process, escalation, or independent closure review was supplied. A simulated exception log has now been created as a portfolio artefact. |
+| JML-09 Reconciliation | Unable to confirm | The analyst's comparison found residual and unmatched accounts, but no evidence shows a recurring reconciliation was performed by the control owner. |
 
 ## 6. Initial findings
 
@@ -147,7 +149,7 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 
 **Likely control weakness:** The leaver process did not result in verified revocation across every in-scope system, and the account reconciliation did not prevent or promptly identify the residual access in the scenario.
 
-**Recommendation:** Disable the account immediately in the scenario, preserve relevant logs, investigate the recorded post-termination last-login timestamp, confirm whether data was accessed, identify the process failure, and require evidence-backed verification for every in-scope application.
+**Recommendation:** Disable the account immediately in the scenario, preserve relevant logs, investigate the recorded post-termination last-login timestamp, determine whether data was accessed, identify the process failure, and require evidence-backed verification for every in-scope application.
 
 **Rating note:** High is provisional because the scenario places the account in a data warehouse and shows an active editor entitlement. A real assessment would validate data sensitivity, actual permissions, exposure, and activity before finalising severity.
 
@@ -175,7 +177,7 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 
 **Risk:** A former worker may retain application access longer than the organisation's approved urgent-leaver response target.
 
-**Recommendation:** Investigate why Power BI revocation lagged behind the other systems, establish whether the delay was due to manual processing or a separate administration queue, and define an escalation or automated confirmation mechanism for incomplete revocations.
+**Recommendation:** Investigate why Power BI revocation lagged behind the other systems, determine whether the delay was due to manual processing or a separate administration queue, and define an escalation or automated confirmation mechanism for incomplete revocations.
 
 ## 7. Additional observations
 
@@ -183,9 +185,9 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 
 **Early leaver disablement:** W-1006's accounts were disabled five to ten minutes before the recorded termination time. Clarify whether this was authorised and refine the control timing rule so it addresses both premature and late disablement.
 
-**Role appropriateness:** The test can compare actual entitlements with requests and implementation logs, but it cannot establish least privilege without an approved role-access matrix.
+**Role appropriateness:** A proposed role-entitlement matrix and role-access comparison have now been added. Observed entitlements for W-1001 to W-1004 match the proposed baseline. The matrix still requires system-owner validation, and detailed dataset, database, and workspace scopes remain undefined. The comparison does not remove the separate JML-002 authorisation failure.
 
-## 8. Recommended remediation priorities
+## 8. Remediation priorities
 
 | Priority | Action | Suggested owner | Closure evidence |
 |---|---|---|---|
@@ -194,7 +196,7 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 | 3 | Resolve the delayed JML-007 Power BI revocation | Power BI system owner | Root-cause record and evidence of retest |
 | 4 | Identify and validate W-1999 | SQL Server owner / identity governance owner | Account owner, identity type, business justification, approval or removal evidence |
 | 5 | Clarify and document early-disablement rules | HR process owner / JML control owner | Approved timing standard and exception process |
-| 6 | Create a role-to-entitlement access matrix | System and data owners | Approved role matrix and periodic review record |
+| 6 | Validate and approve the proposed role-to-entitlement matrix | System and data owners | Approved role matrix and periodic review record |
 | 7 | Formalise the monthly workforce-to-account reconciliation | JML control owner | Dated reconciliation, exception log, review and closure evidence |
 
 ## 9. Limitations and next steps
@@ -203,6 +205,6 @@ This comparison is an analyst-performed simulation. It does not prove that Nexa'
 - No actual identity provider, ticketing platform, or source audit-log export has been inspected.
 - The 30 November account snapshot is a point-in-time extract, not a complete history of account activity.
 - The case-study timing thresholds are assumptions, not legal requirements or universal industry standards.
-- No role-access matrix, complete application inventory, or formal exception-management evidence has yet been created.
+- No authoritative role-access matrix, complete application inventory, or real control-owner review evidence has been provided.
 
-The next practical step is to build a structured exception log and remediation tracker. After that, create a role-to-entitlement matrix and use SQL or Python to reproduce the workforce-to-account reconciliation.
+The next practical step is to reproduce the workforce-to-account comparison using SQL or Python, document the matching logic, and demonstrate how exceptions can be identified consistently.
