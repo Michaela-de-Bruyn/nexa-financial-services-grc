@@ -186,6 +186,21 @@ def run_checks(data_dir: Path) -> list[dict[str, str]]:
                 event["notification_datetime"],
                 field_name="notification_datetime",
             )
+            effective = parse_datetime(
+                event["effective_datetime"],
+                field_name="effective_datetime",
+            )
+            if notified > effective:
+                delay_minutes = (notified - effective).total_seconds() / 60
+                add(
+                    "URGENT_NOTIFICATION_AFTER_EFFECTIVE_TIME",
+                    event_id, worker_id, "HR_NOTIFICATION", "",
+                    "REVIEW",
+                    "The urgent leaver notification was received after the effective termination time. No notification SLA is defined in this case study, so this is a process review item rather than an automatic failure.",
+                    "Notification should follow the approved urgent-leaver communication rule.",
+                    f"{delay_minutes:.0f} minutes after effective termination.",
+                    event["source_reference"],
+                )
             target_minutes = 60
             for log in event_logs:
                 completed = parse_datetime(
