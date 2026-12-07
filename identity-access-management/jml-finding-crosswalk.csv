@@ -1,0 +1,7 @@
+automated_output_refs,exception_id,classification,formal_finding_or_observation,reason_for_grouping
+AUTO-001; AUTO-002; AUTO-003; AUTO-004,EXC-001,FORMAL FINDING,JML-F02,Four checks describe different control attributes of the same W-1002 BigQuery provisioning event.
+AUTO-005; AUTO-006; AUTO-007; AUTO-015,EXC-002; EXC-006,FORMAL FINDING,JML-F01,Missing BigQuery revocation evidence, active account state, and late Identity Provider/SQL Server actions relate to one W-1005 leaver event and incomplete cross-system removal.
+AUTO-014,EXC-003,FORMAL FINDING,JML-F03,Power BI revocation exceeded the explicitly proposed one-hour urgent-leaver target.
+AUTO-016,EXC-004,OBS-01,Unmatched active SQL Server account,Identity type and ownership are unknown; first establish whether it is an employee, contractor, service identity, or stale account.
+AUTO-008; AUTO-009; AUTO-010; AUTO-011; AUTO-012,EXC-005,OBS-02,Early leaver disablement,The timing rules do not specify whether access may be removed before the effective termination time or what approvals/handover safeguards apply.
+AUTO-013,,OBS-03,Delayed urgent-leaver notification,Notification was received 10 minutes after the effective time, but no notification SLA is defined; treat as a process review, not a confirmed control failure.
