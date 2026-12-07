@@ -50,11 +50,11 @@ The organisation's actual service levels are unknown. To make this simulated tes
 |---|---|
 | Joiner | Approved access is not enabled before the effective start date and is provisioned by the end of the start date where the request was approved in time. Late-approved requests are completed within one business day after approval, subject to the start-date restriction. |
 | Mover | Obsolete access is removed by the effective role-change date. New access is enabled no earlier than the effective date and only after the required approvals. |
-| Standard leaver | In-scope access is disabled or revoked no later than the end of the person's final working day. |
+| Standard leaver | In this simulation, the workforce event's `effective_datetime` represents the end of the final working day and the access-removal deadline. In-scope access must be disabled or revoked at or before that timestamp. |
 | Urgent leaver | In-scope access is disabled or revoked within one hour of receipt of an authorised urgent notification. |
 | Workforce-to-account reconciliation | Performed monthly, with identified exceptions assigned and tracked to resolution. |
 
-The case study should later test whether these targets are sensible for the organisation's operating model and risk exposure. Any change must be documented rather than silently adjusted to make test results pass.
+For the synthetic standard-leaver events, `effective_datetime` is deliberately treated as the access-removal deadline so that the test has an explicit, reproducible timestamp. This is a simplifying case-study assumption, not a universal HR or security rule. The case study should later test whether these targets are sensible for the organisation's operating model and risk exposure. Any change must be documented rather than silently adjusted to make test results pass.
 
 ## 5. Test procedures
 
