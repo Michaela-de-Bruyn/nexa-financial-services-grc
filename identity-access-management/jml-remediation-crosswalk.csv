@@ -1,0 +1,11 @@
+action_id,exception_ids,formal_finding_or_observation,management_purpose,closure_gate
+ACT-001,EXC-002,JML-F01,Contain W-1005 residual BigQuery access,Verified account disablement and preserved evidence
+ACT-002,EXC-002,JML-F01,Investigate W-1005 recorded post-termination login and potential data access,Documented investigation and impact assessment reviewed independently
+ACT-003,EXC-001,JML-F02,Investigate and correct W-1002 premature and incompletely approved access,Access decision and activity review documented; approval or revocation evidenced
+ACT-004,EXC-001,JML-F02,Prevent provisioning before all required approvals and the effective date,Workflow change and successful positive and negative retest
+ACT-005,EXC-003,JML-F03,Resolve and prevent delays in urgent Power BI revocation,Root cause, escalation control and successful urgent-leaver retest
+ACT-006,EXC-004,OBS-01,Identify W-1999 account owner and identity type,Identity classification and approved purpose or revocation evidenced
+ACT-007,EXC-005,OBS-02,Define permitted early disablement and approval/communication safeguards,Approved standard and exception workflow documented
+ACT-008,EXC-006,JML-F01,Address late standard-leaver Identity Provider and SQL Server actions,Root cause, revised process and successful retest
+ACT-009,EXC-001; EXC-002; EXC-003; EXC-004; EXC-005; EXC-006,"JML-F01; JML-F02; JML-F03; OBS-01; OBS-02",Improve workforce-to-account reconciliation and exception oversight,Approved procedure; completed reconciliation; tracked exceptions and independent review
+ACT-010,EXC-001; EXC-002; EXC-003; EXC-004; EXC-005; EXC-006,"JML-F01; JML-F02; JML-F03; OBS-01",Validate role profiles and system-level entitlement scope,Owner-approved role matrix with dataset, database and workspace boundaries
