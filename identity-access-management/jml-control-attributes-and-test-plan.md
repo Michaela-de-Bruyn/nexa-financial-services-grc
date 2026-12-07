@@ -54,7 +54,7 @@ The organisation's actual service levels are unknown. To make this simulated tes
 | Urgent leaver | In-scope access is disabled or revoked within one hour of receipt of an authorised urgent notification. |
 | Workforce-to-account reconciliation | Performed monthly, with identified exceptions assigned and tracked to resolution. |
 
-For the synthetic standard-leaver events, `effective_datetime` is deliberately treated as the access-removal deadline so that the test has an explicit, reproducible timestamp. This is a simplifying case-study assumption, not a universal HR or security rule. The case study should later test whether these targets are sensible for the organisation's operating model and risk exposure. Any change must be documented rather than silently adjusted to make test results pass.
+For the synthetic standard-leaver events, `effective_datetime` is deliberately treated as the access-removal deadline so that the test has an explicit, reproducible timestamp. This is a simplifying case-study assumption, not a universal HR or security rule. For the synthetic standard-leaver events, effective_datetime is deliberately treated as the access-removal deadline so the test has an explicit, reproducible timestamp. This is a simplifying case-study assumption, not a universal HR or security rule. The case study should later test whether these targets are sensible for the organisation's operating model and risk exposure. Any change must be documented rather than silently adjusted to make test results pass.
 
 ## 5. Test procedures
 
