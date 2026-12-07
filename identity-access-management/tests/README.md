@@ -37,9 +37,10 @@ python identity-access-management/tests/run_jml_checks.py --output ./jml-results
 5. Standard leaver actions completed after the effective termination time.
 6. Early standard-leaver disablement for policy review.
 7. Urgent leaver actions completed more than 60 minutes after notification.
-8. Active accounts associated with workers who have a leaver event.
-9. Active accounts that do not match the supplied workforce event population.
-10. Active entitlements that differ from the proposed role baseline.
+8. Urgent leaver notifications received after the effective termination time (review item; no notification SLA is assumed).
+9. Active accounts associated with workers who have a leaver event.
+10. Active accounts that do not match the supplied workforce event population.
+11. Active entitlements that differ from the proposed role baseline.
 
 ## Reading the output
 
