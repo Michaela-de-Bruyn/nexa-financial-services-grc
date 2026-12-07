@@ -27,6 +27,7 @@ The workforce event listing is the starting population. Requests describe what s
 ## Data conventions
 
 - All timestamps use South African Standard Time (SAST, UTC+02:00).
+- For standard leaver events in this simulation, `effective_datetime` is treated as the access-removal deadline. For urgent leavers, the separate one-hour clock starts from `notification_datetime`.
 - Worker identifiers, approver identifiers, account identifiers, and source references are fictional.
 - Blank entitlement fields mean no entitlement is requested after the action, for example following revocation.
 - `APPROVED` or an approval row does not prove implementation. Implementation logs and account-state evidence must also be examined.
