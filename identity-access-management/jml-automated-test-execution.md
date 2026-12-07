@@ -19,7 +19,7 @@ The console confirmed:
 JML control checks completed. Findings/reviews: 16
 ```
 
-The script generated `identity-access-management/jml-automated-findings.csv` in the local working folder.
+The script generated `identity-access-management/jml-automated-findings.csv` in the local working folder. After the user uploaded the generated file, the same execution output was added to this GitHub repository at [jml-automated-findings.csv](jml-automated-findings.csv).
 
 ## 2. Result summary
 
@@ -94,7 +94,7 @@ All four accounts were disabled before the effective termination time. The autom
 - A review item requires human investigation before classification.
 - Multiple automated outputs may relate to the same root cause.
 - The role matrix remains a proposed baseline and requires fictional system-owner validation.
-- The script execution was performed locally. The generated CSV is saved in the local working folder; it is not automatically uploaded to GitHub by running Python.
+- The script execution was performed locally. Running Python does not automatically upload its output to GitHub; the generated CSV was subsequently uploaded and committed as a separate evidence file.
 
 ## 7. Next actions
 
