@@ -35,25 +35,15 @@ Each practical project follows **Build, Explain, Defend**:
 
 ## Workstreams
 
-[Start with the Identity and Access Management: JML control project](identity-access-management/README.md)
-
+[Start with the completed initial JML control design and assurance assessment](identity-access-management/README.md)
 
 ### 1. Identity lifecycle management: Joiners, Movers and Leavers
 
-**First practical control project.**
+**Initial build and simulated assurance assessment complete.**
 
-Design and test a control that ensures user access is appropriately requested, approved, changed, reviewed, and removed when employment or role circumstances change.
+The project includes control design, a RACI and workflow, synthetic workforce and access evidence, manual and automated testing, exception and remediation tracking, three consolidated formal findings, three observations, and a management assurance report.
 
-Planned artefacts include:
-
-- control objective, scope, owner, frequency, and control description;
-- role and access matrix;
-- synthetic employee and access records;
-- access review and exception log;
-- sample-based test procedure and results; and
-- findings, recommendations, and remediation actions.
-
-The project will distinguish control design from operating effectiveness. Any test results will apply only to the synthetic evidence created for this case study.
+All results use synthetic evidence. Management actions remain open in the fictional scenario; no remediation or retest is claimed as completed.
 
 ### 2. Third-party risk decision
 
@@ -83,11 +73,11 @@ Risks described in the case study are hypotheses until supported by evidence. Wh
 
 ## Repository structure
 
-The repository will grow as each artefact is designed and explained. Initial work will focus on the identity lifecycle control rather than creating empty folders for every future workstream.
+The initial JML control project has been built and assessed using synthetic evidence. The next workstreams are third-party risk decision-making and continuous control monitoring.
 
 ## How to read this portfolio
 
-Start with the identity lifecycle control workstream as it is developed. Each artefact should make clear:
+Start with the [JML project index](identity-access-management/README.md) and [management assurance report](identity-access-management/management-assurance-report.md). Each artefact should make clear:
 
 - what the control is intended to achieve;
 - who is responsible for performing and reviewing it;
