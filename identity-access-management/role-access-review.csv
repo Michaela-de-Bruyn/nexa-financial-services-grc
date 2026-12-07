@@ -1,0 +1,21 @@
+review_id,worker_id,role_at_snapshot,system,expected_baseline_entitlement,observed_entitlement,observed_status,role_fit_result,authorisation_or_lifecycle_result,notes,evidence_references
+RAC-001,W-1001,Data Analyst,Identity Provider,Active_Employee,Active_Employee,ACTIVE,MATCH,MATCH,Matches proposed baseline; joiner approval and verification evidence present,JML-001|SNAP-001|APR-001|APR-002|LOG-001
+RAC-002,W-1001,Data Analyst,SQL Server,Data_Analyst_Read,Data_Analyst_Read,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-001|SNAP-002|REQ-002|APR-003|APR-004|LOG-002
+RAC-003,W-1001,Data Analyst,BigQuery,Analyst_Viewer,Analyst_Viewer,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-001|SNAP-003|REQ-003|APR-005|APR-006|LOG-003
+RAC-004,W-1001,Data Analyst,Power BI,Analyst_Contributor,Analyst_Contributor,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-001|SNAP-004|REQ-004|APR-007|APR-008|LOG-004
+RAC-005,W-1002,BI Analyst,Identity Provider,Active_Employee,Active_Employee,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-002|SNAP-005|REQ-005|APR-009|APR-010|LOG-005
+RAC-006,W-1002,BI Analyst,SQL Server,BI_Analyst_Read,BI_Analyst_Read,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-002|SNAP-006|REQ-006|APR-011|APR-012|LOG-006
+RAC-007,W-1002,BI Analyst,BigQuery,BI_Analyst_Viewer,BI_Analyst_Viewer,ACTIVE,MATCH,FAIL,Entitlement matches proposed role baseline but was provisioned before start date and without required system-owner approval,JML-002|SNAP-007|REQ-007|APR-013|LOG-007
+RAC-008,W-1002,BI Analyst,Power BI,BI_Analyst_Contributor,BI_Analyst_Contributor,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-002|SNAP-008|REQ-008|APR-014|APR-015|LOG-008
+RAC-009,W-1003,Senior Data Analyst,Identity Provider,Active_Employee,Active_Employee,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-003|SNAP-009
+RAC-010,W-1003,Senior Data Analyst,SQL Server,Senior_Data_Analyst_Read,Senior_Data_Analyst_Read,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-003|SNAP-010|REQ-009|APR-016|APR-017|LOG-009
+RAC-011,W-1003,Senior Data Analyst,BigQuery,Data_Analyst_Developer,Data_Analyst_Developer,ACTIVE,MATCH,MATCH,Matches proposed baseline; elevated developer entitlement requires validation and scoped dataset permissions,JML-003|SNAP-011|REQ-010|APR-018|APR-019|LOG-010
+RAC-012,W-1003,Senior Data Analyst,Power BI,Senior_Analyst_Contributor,Senior_Analyst_Contributor,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-003|SNAP-012|REQ-011|APR-020|APR-021|LOG-011
+RAC-013,W-1004,Finance Reporting Analyst,Identity Provider,Active_Employee,Active_Employee,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-004|SNAP-013
+RAC-014,W-1004,Finance Reporting Analyst,SQL Server,Finance_Reporting_Read,Finance_Reporting_Read,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-004|SNAP-014|REQ-012|APR-022|APR-023|LOG-012
+RAC-015,W-1004,Finance Reporting Analyst,BigQuery,NONE,NONE,NO_ACCOUNT,MATCH,MATCH,BigQuery access was revoked and no active account appears in the 30 November snapshot,JML-004|REQ-013|APR-024|APR-025|LOG-013
+RAC-016,W-1004,Finance Reporting Analyst,Power BI,Finance_Reporting_Viewer,Finance_Reporting_Viewer,ACTIVE,MATCH,MATCH,Matches proposed baseline,JML-004|SNAP-015|REQ-014|APR-026|APR-027|LOG-014
+RAC-017,W-1005,Former employee (leaver),Data Warehouse / BigQuery,NONE,Data_Engineer_Editor,ACTIVE,FAIL,FAIL,Active BigQuery access remains after termination; review recorded post-termination login and activity,JML-005|SNAP-018
+RAC-018,W-1006,Former employee (leaver),All in-scope systems,NONE,NO_ACTIVE_ACCOUNTS,DISABLED,MATCH,MATCH,All four in-scope accounts were disabled; timing was earlier than recorded termination and requires policy clarification,JML-006|SNAP-020|SNAP-021|SNAP-022|SNAP-023
+RAC-019,W-1007,Former employee (leaver),All in-scope systems,NONE,NO_ACTIVE_ACCOUNTS,DISABLED,MATCH,MATCH,All four in-scope accounts were disabled; Power BI revocation exceeded urgent target,JML-007|SNAP-024|SNAP-025|SNAP-026|SNAP-027
+RAC-020,W-1999,Unknown identity,SQL Server,UNKNOWN,Legacy_Analyst_Read,ACTIVE,UNABLE_TO_CONFIRM,UNABLE_TO_CONFIRM,No matching workforce record or confirmed identity type; do not infer this is a workforce employee or orphaned account,SNAP-028
