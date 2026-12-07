@@ -83,6 +83,18 @@ The two mover results are limited to comparison with a proposed baseline. The ro
 
 The output-to-finding mapping is recorded in `jml-finding-crosswalk.csv`.
 
+## 4.1 Provisional risk-rating rationale
+
+The severity labels are qualitative and provisional. The fictional case study does not have an approved quantitative likelihood-impact methodology or a formal risk-appetite statement. These ratings are reasoned prioritisation judgements, not calculated residual-risk scores.
+
+| Finding | Provisional rating | Rationale and uncertainty |
+|---|---|---|
+| JML-F01 | High | A former worker's BigQuery account remains active with an Editor entitlement, and the snapshot records a post-termination last-login timestamp. This warrants urgent containment and investigation. Actual data access, data sensitivity, and impact remain unverified. |
+| JML-F02 | Moderate | One joiner BigQuery entitlement was enabled five minutes before the effective start time without the required system-owner approval or verification. The evidence does not show whether it was used during that period. |
+| JML-F03 | Moderate | One Power BI revocation exceeded the proposed urgent response target by ten minutes. The other three system actions met the one-hour case-study target, and the account snapshot later showed all four accounts disabled. |
+
+These ratings must be reassessed if additional evidence changes the view of exposure or impact. Residual risk is **not rated** because the simulated remediation actions have not been completed and retested. A management report should not imply that an open finding has been remediated or that residual risk has been accepted.
+
 ## 5. Formal findings
 
 ### JML-F01: Leaver access was not fully removed by the effective termination time
@@ -251,6 +263,7 @@ This conclusion is limited to the deliberately constructed synthetic population.
 - [Raw automated findings](jml-automated-findings.csv)
 - [Exception log](exception-log.csv)
 - [Remediation tracker](remediation-tracker.csv)
+- [Remediation-to-finding crosswalk](jml-remediation-crosswalk.csv)
 - [Formal findings register](jml-formal-findings-register.csv)
 - [Automated-output crosswalk](jml-finding-crosswalk.csv)
 
