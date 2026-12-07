@@ -96,16 +96,23 @@ All four accounts were disabled before the effective termination time. The autom
 - The role matrix remains a proposed baseline and requires fictional system-owner validation.
 - The script execution was performed locally. Running Python does not automatically upload its output to GitHub; the generated CSV was subsequently uploaded and committed as a separate evidence file.
 
-## 7. Next actions
+## 7. Reconciliation and close-out
 
-1. Review the generated CSV in Excel or VS Code and confirm the 16 rows match the console output.
-2. Group related outputs into event-level findings while retaining the detailed test references.
-3. Decide and document the early-disablement rule for standard leavers.
-4. Define a separate expected HR notification standard for urgent leavers before treating notification delay as a control failure.
-5. Identify W-1999's account owner and identity type.
-6. Validate the proposed role-entitlement matrix.
-7. Upload or commit the generated output CSV to the GitHub repository as execution evidence.
+The uploaded execution output was reconciled to the local console run: 16 rows, comprising 9 EXCEPTION outputs and 7 REVIEW outputs. Related outputs were grouped by underlying workforce event rather than treated as independent incidents.
+
+- [Formal findings register](jml-formal-findings-register.csv) consolidates the automated outputs into three findings.
+- [Automated-output crosswalk](jml-finding-crosswalk.csv) maps test outputs and exception IDs to findings or observations.
+- [Management assurance report](management-assurance-report.md) presents the consolidated assessment and management action plan.
+- [Remediation tracker](remediation-tracker.csv) records proposed owners, priorities, target-date placeholders, and closure evidence.
+- [Remediation-to-finding crosswalk](jml-remediation-crosswalk.csv) maps each remediation action to the finding or observation it addresses.
+
+The following remain open decisions and actions in the fictional case study:
+1. Define the early-disablement rule for standard leavers.
+2. Define a separate HR notification standard for urgent leavers.
+3. Identify and classify W-1999.
+4. Validate the proposed role-entitlement matrix and confirm system coverage.
+5. Complete management actions and perform a retest.
 
 ## 8. Overall conclusion
 
-The initial automated test ran successfully and identified the deliberately designed exception and review scenarios. This demonstrates a repeatable testing approach over synthetic evidence. The results still require analyst interpretation, source validation, and documented control-owner decisions before the simulated assessment can be considered complete.
+The local script execution completed successfully and identified the deliberately designed exception and review scenarios. The output demonstrates repeatable testing over synthetic evidence. The initial simulated assessment is complete as a portfolio artefact; fictional remediation actions and retesting remain open.
