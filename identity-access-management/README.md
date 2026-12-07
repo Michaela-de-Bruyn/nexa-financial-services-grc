@@ -49,8 +49,8 @@ These are simulated test results, not findings about a real organisation.
 
 ## Project status and close-out
 
-The initial JML control design, synthetic evidence set, manual test results, local Python execution, automated findings, formal finding consolidation, remediation tracker, and management assurance report are complete.
+The initial JML control design, synthetic evidence set, manual test results, local Python execution, automated findings, formal finding consolidation, remediation mapping, and management assurance report are complete.
 
 The assessment remains a simulated portfolio exercise. Management actions are still open in the scenario; no remediation or retest is claimed as completed. The role matrix requires owner validation, the W-1999 account needs identity classification, and the early-disablement and urgent notification standards need explicit policy decisions.
 
-**Portfolio phase:** Project 1 built and initially assessed. The next workstream is the third-party risk decision.
+**Portfolio phase:** Project 1 built and initially assessed. The next workstream is the third-party risk decision. Management remediation and retesting remain future steps within the fictional scenario.
